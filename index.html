@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Alvino Febrian Aryasatya</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    /* Animasi rotasi lambat untuk ornamen salju */
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 12s linear infinite;
+    }
+
+    /* Efek glassmorphism kustom untuk tema musim dingin */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f0f9ff] font-sans text-slate-800 relative overflow-x-hidden">
+
+  <!-- Background Layer: Tema Gunung Es & Salju -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute inset-0 bg-gradient-to-b from-blue-200 via-white to-blue-50"></div>
+    
+    <!-- SVG Siluet Gunung Es Latar Belakang -->
+    <svg class="absolute bottom-0 w-full h-[45vh] text-blue-100/70" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="currentColor" d="M0,224L120,192C240,160,480,96,720,112C960,128,1200,224,1320,272L1440,320L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+    </svg>
+    <svg class="absolute bottom-0 w-full h-[35vh] text-white/90" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="currentColor" d="M0,192L80,213.3C160,235,320,277,480,272C640,267,800,213,960,192C1120,171,1280,181,1360,186.7L1440,192L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+    </svg>
+
+    <!-- Container untuk partikel salju dinamis (diisi via JavaScript) -->
+    <div id="snow-container" class="absolute inset-0"></div>
+  </div>
+
+  <!-- Konten Utama -->
+  <div class="relative z-10">
+    
+    <!-- Navigasi -->
+    <nav class="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-blue-100/50">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <span class="text-xl font-bold tracking-tighter text-blue-800 flex items-center gap-2">
+          <i data-lucide="snowflake" class="w-6 h-6 animate-spin-slow"></i> AF ARYASATYA
+        </span>
+        <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-slate-600">
+          <a href="#beranda" class="hover:text-blue-700 transition-all">Beranda</a>
+          <a href="#keahlian" class="hover:text-blue-700 transition-all">Keahlian</a>
+          <a href="#pkl" class="hover:text-blue-700 transition-all">PKL</a>
+          <a href="#blog" class="hover:text-blue-700 transition-all">Kontak</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section id="beranda" class="relative py-24 md:py-36 px-6 flex items-center justify-center min-h-[80vh]">
+      <div class="max-w-4xl mx-auto text-center glass-card p-10 md:p-16 rounded-[2rem] shadow-2xl">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-8 text-slate-900 leading-[1.1]">
+          Selamat Datang <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-blue-500">Alvino Febrian Aryasatya</span>
+        </h1>
+        <p class="text-lg md:text-xl text-slate-700 mb-12 leading-relaxed max-w-2xl mx-auto font-medium">
+          Siswa yang berfokus pada administrasi jaringan MikroTik dan pengembangan solusi berbasis Python.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-6">
+          <a href="#keahlian" class="px-10 py-4 bg-blue-700 text-white rounded-2xl font-bold hover:bg-blue-800 transition-all shadow-xl shadow-blue-200/50 text-center">
+            Jelajahi Skill
+          </a>
+          <a href="#blog" class="px-10 py-4 bg-white/80 text-blue-700 border border-blue-200 rounded-2xl font-bold hover:bg-white transition-all shadow-sm text-center">
+            Hubungi Kontak
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Keahlian (Skills) -->
+    <section id="keahlian" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto text-center">
+        <h2 class="text-4xl font-black mb-4 uppercase tracking-tighter text-slate-900">Instrumen Keahlian</h2>
+        <div class="w-24 h-1.5 bg-blue-600 mx-auto mb-16 rounded-full"></div>
+        
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-10">
+          <!-- Python Card -->
+          <div class="group p-10 rounded-[2.5rem] glass-card hover:bg-white hover:shadow-2xl transition-all duration-500 flex flex-col items-center">
+            <div class="w-24 h-24 mb-8 transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 flex items-center justify-center p-2 bg-blue-50/50 rounded-2xl border border-blue-100/30">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Logo Python" class="max-w-full max-h-full object-contain filter drop-shadow-md">
+            </div>
+            <h3 class="text-xl font-black text-slate-800 uppercase tracking-tight mb-2">Python</h3>
+            <div class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-widest border border-blue-200">
+              Dasar - Menengah
+            </div>
+          </div>
+
+          <!-- MikroTik Card -->
+          <div class="group p-10 rounded-[2.5rem] glass-card hover:bg-white hover:shadow-2xl transition-all duration-500 flex flex-col items-center">
+            <div class="w-24 h-24 mb-8 transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 flex items-center justify-center p-2 bg-blue-50/50 rounded-2xl border border-blue-100/30">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/MikroTik_logo.svg" alt="Logo MikroTik" class="max-w-full max-h-full object-contain filter drop-shadow-md">
+            </div>
+            <h3 class="text-xl font-black text-slate-800 uppercase tracking-tight mb-2">MikroTik</h3>
+            <div class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-widest border border-blue-200">
+              Administrasi Jaringan
+            </div>
+          </div>
+
+          <!-- HTML Card -->
+          <div class="group p-10 rounded-[2.5rem] glass-card hover:bg-white hover:shadow-2xl transition-all duration-500 flex flex-col items-center">
+            <div class="w-24 h-24 mb-8 transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 flex items-center justify-center p-2 bg-blue-50/50 rounded-2xl border border-blue-100/30">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="Logo HTML" class="max-w-full max-h-full object-contain filter drop-shadow-md">
+            </div>
+            <h3 class="text-xl font-black text-slate-800 uppercase tracking-tight mb-2">HTML</h3>
+            <div class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-widest border border-blue-200">
+              Struktur Web
+            </div>
+          </div>
+
+          <!-- CSS Card -->
+          <div class="group p-10 rounded-[2.5rem] glass-card hover:bg-white hover:shadow-2xl transition-all duration-500 flex flex-col items-center">
+            <div class="w-24 h-24 mb-8 transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 flex items-center justify-center p-2 bg-blue-50/50 rounded-2xl border border-blue-100/30">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="Logo CSS" class="max-w-full max-h-full object-contain filter drop-shadow-md">
+            </div>
+            <h3 class="text-xl font-black text-slate-800 uppercase tracking-tight mb-2">CSS</h3>
+            <div class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-widest border border-blue-200">
+              Desain Antarmuka
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: PKL (PT Telkom) -->
+    <section id="pkl" class="py-24 px-6">
+      <div class="max-w-4xl mx-auto text-center mb-16">
+        <h2 class="text-4xl font-black mb-4 uppercase tracking-tighter text-slate-900">Praktek Kerja Lapangan</h2>
+        <div class="w-24 h-1.5 bg-blue-600 mx-auto rounded-full"></div>
+      </div>
+
+      <div class="max-w-4xl mx-auto">
+        <div class="p-10 md:p-14 glass-card rounded-[3rem] shadow-2xl border-l-[12px] border-l-blue-600 hover:scale-[1.02] transition-transform duration-500">
+          <div class="flex flex-col md:flex-row gap-8 items-start">
+            <div class="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-xl flex-shrink-0">
+              <i data-lucide="briefcase" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <span class="inline-block px-5 py-2 rounded-full bg-blue-100 text-blue-800 text-xs font-black uppercase tracking-[0.2em] mb-6 border border-blue-200">
+                5 Januari - 31 Maret 2026
+              </span>
+              <h3 class="text-3xl font-black text-slate-900 mb-2 uppercase tracking-tight">PT. Telekomunikasi Indonesia (Telkom)</h3>
+              <p class="text-xl font-bold text-blue-600 mb-6">Divisi Infrastruktur Jaringan</p>
+              <p class="text-slate-700 leading-relaxed text-lg font-medium">
+                Melakukan pemeliharaan rutin pada perangkat jaringan, membantu konfigurasi router, serta mempelajari manajemen lalu lintas data di lapangan untuk memastikan stabilitas konektivitas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Berita & Kontak -->
+    <section id="blog" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-3 gap-12">
+          
+          <!-- Kolom Informasi & Berita -->
+          <div class="lg:col-span-2">
+            <h2 class="text-3xl font-black mb-10 uppercase tracking-tighter text-slate-900">Informasi & Berita</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+              <!-- Post 1 -->
+              <div class="group cursor-pointer glass-card p-8 rounded-[2rem] hover:bg-white hover:shadow-2xl transition-all duration-500">
+                <div class="aspect-video bg-blue-50 rounded-2xl mb-6 relative overflow-hidden flex items-center justify-center border border-blue-100">
+                   <i data-lucide="snowflake" class="text-blue-200 opacity-30 group-hover:scale-125 transition-transform duration-700 w-16 h-16"></i>
+                </div>
+                <span class="text-[10px] font-black text-blue-700 uppercase tracking-widest mb-3 block bg-blue-100/50 w-fit px-3 py-1 rounded-md">
+                  5 Januari - 31 Maret 2026
+                </span>
+                <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors mb-4 leading-snug">Laporan Implementasi Jaringan di PT. Telkom</h3>
+                <p class="text-sm text-slate-600 line-clamp-2 font-medium mb-6">Ringkasan kegiatan teknis selama masa praktek kerja lapangan, mencakup konfigurasi infrastruktur dan troubleshooting.</p>
+                <div class="flex items-center gap-2 text-[10px] font-black text-slate-900 uppercase tracking-[0.2em]">
+                  Selengkapnya <i data-lucide="chevron-right" class="w-4 h-4 text-blue-600"></i>
+                </div>
+              </div>
+
+              <!-- Post 2 -->
+              <div class="group cursor-pointer glass-card p-8 rounded-[2rem] hover:bg-white hover:shadow-2xl transition-all duration-500">
+                <div class="aspect-video bg-blue-50 rounded-2xl mb-6 relative overflow-hidden flex items-center justify-center border border-blue-100">
+                   <i data-lucide="snowflake" class="text-blue-200 opacity-30 group-hover:scale-125 transition-transform duration-700 w-16 h-16"></i>
+                </div>
+                <span class="text-[10px] font-black text-blue-700 uppercase tracking-widest mb-3 block bg-blue-100/50 w-fit px-3 py-1 rounded-md">
+                  5 Januari - 31 Maret 2026
+                </span>
+                <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors mb-4 leading-snug">Catatan Teknis Pemeliharaan Perangkat Jaringan</h3>
+                <p class="text-sm text-slate-600 line-clamp-2 font-medium mb-6">Kumpulan jurnal harian mengenai optimasi perangkat MikroTik dan manajemen bandwidth selama periode magang.</p>
+                <div class="flex items-center gap-2 text-[10px] font-black text-slate-900 uppercase tracking-[0.2em]">
+                  Selengkapnya <i data-lucide="chevron-right" class="w-4 h-4 text-blue-600"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Kontak -->
+          <div class="bg-gradient-to-br from-blue-900 via-slate-900 to-black rounded-[3rem] p-10 text-white shadow-2xl h-fit border border-white/10 relative overflow-hidden">
+            <h2 class="text-2xl font-black mb-10 border-b border-white/10 pb-6 text-blue-100 uppercase tracking-tighter text-center">Hubungi Saya</h2>
+            <div class="space-y-6 relative z-10">
+              
+              <!-- WhatsApp -->
+              <a href="https://wa.me/6285960601700" target="_blank" rel="noopener noreferrer" class="flex items-center gap-6 p-6 rounded-2xl bg-white/5 hover:bg-white/15 transition-all group border border-white/5">
+                <div class="w-14 h-14 rounded-full bg-green-600/20 flex items-center justify-center group-hover:bg-green-600 transition-all shadow-lg">
+                  <i data-lucide="message-circle" class="w-7 h-7 text-green-400 group-hover:text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                  <span class="text-[10px] uppercase tracking-[0.3em] text-blue-300 font-black mb-1">WhatsApp</span>
+                  <span class="text-lg font-bold">085960601700</span>
+                </div>
+              </a>
+
+              <!-- Instagram -->
+              <a href="https://instagram.com/aryas4tya___" target="_blank" rel="noopener noreferrer" class="flex items-center gap-6 p-6 rounded-2xl bg-white/5 hover:bg-white/15 transition-all group border border-white/5">
+                <div class="w-14 h-14 rounded-full bg-pink-600/20 flex items-center justify-center group-hover:bg-pink-600 transition-all shadow-lg">
+                  <i data-lucide="instagram" class="w-7 h-7 text-pink-400 group-hover:text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                  <span class="text-[10px] uppercase tracking-[0.3em] text-blue-300 font-black mb-1">Instagram</span>
+                  <span class="text-lg font-bold">@aryas4tya___</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 bg-slate-950 text-slate-500 text-center text-[10px] tracking-[0.5em] uppercase border-t border-white/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-center justify-center gap-6 mb-10">
+           <div class="h-px w-16 bg-blue-900/50"></div>
+           <i data-lucide="snowflake" class="text-blue-600 animate-spin-slow w-6 h-6"></i>
+           <div class="h-px w-16 bg-blue-900/50"></div>
+        </div>
+        <p class="font-black text-slate-400 mb-3 tracking-[0.2em]">ALVINO FEBRIAN ARYASATYA © 2026</p>
+        <p>Dibuat untuk Masa Depan Jaringan</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Script untuk Inisialisasi Partikel Salju Dst. -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Menghasilkan efek salju berjatuhan
+      const snowContainer = document.getElementById('snow-container');
+      const maxSnowflakes = 20;
+
+      for (let i = 0; i < maxSnowflakes; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'absolute text-blue-200/40 pointer-events-none animate-pulse';
+        flake.style.top = `${Math.random() * 100}%`;
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.animationDelay = `${Math.random() * 5}s`;
+        flake.style.width = `${Math.random() * 15 + 10}px`;
+        flake.style.height = flake.style.width;
+        
+        // Memasukkan markup ikon Lucide Snowflake
+        flake.innerHTML = '<i data-lucide="snowflake" class="w-full h-full"></i>';
+        snowContainer.appendChild(flake);
+      }
+
+      // Inisialisasi ikon Lucide
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
+
+```
